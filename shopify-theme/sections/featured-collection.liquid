@@ -1,0 +1,192 @@
+{%- style -%}
+  .featured-collection {
+    padding: var(--section-padding-mobile) 0;
+  }
+  
+  @media (min-width: 768px) {
+    .featured-collection {
+      padding: var(--section-padding) 0;
+    }
+  }
+  
+  .featured-collection__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .featured-collection__subtitle {
+    margin-bottom: 16px;
+  }
+  
+  .featured-collection__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+  
+  .featured-collection__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .featured-collection__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .featured-collection__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  
+  .product-card {
+    position: relative;
+  }
+  
+  .product-card__image {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  
+  .product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .product-card:hover .product-card__image img {
+    transform: scale(1.05);
+  }
+  
+  .product-card__title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  
+  .product-card__price {
+    font-size: 14px;
+    color: var(--color-muted-foreground);
+  }
+  
+  .product-card__price--sale {
+    color: var(--color-accent);
+  }
+  
+  .product-card__compare-price {
+    text-decoration: line-through;
+    margin-right: 8px;
+  }
+  
+  .featured-collection__footer {
+    text-align: center;
+    margin-top: 48px;
+  }
+{%- endstyle -%}
+
+<section class="featured-collection section reveal">
+  <div class="container">
+    <div class="featured-collection__header">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="subtitle featured-collection__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      
+      <h2 class="featured-collection__title">{{ section.settings.title | default: 'Featured Collection' }}</h2>
+    </div>
+    
+    <div class="featured-collection__grid">
+      {%- assign collection = section.settings.collection -%}
+      {%- assign products = collection.products | default: (1..8) -%}
+      
+      {%- for product in products limit: section.settings.products_to_show -%}
+        <a href="{{ product.url }}" class="product-card">
+          <div class="product-card__image">
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              {{ 'product-' | append: forloop.index | placeholder_svg_tag: 'placeholder' }}
+            {%- endif -%}
+          </div>
+          
+          <h3 class="product-card__title">{{ product.title | default: 'Product Title' }}</h3>
+          
+          <div class="product-card__price">
+            {%- if product.compare_at_price > product.price -%}
+              <span class="product-card__compare-price">{{ product.compare_at_price | money }}</span>
+              <span class="product-card__price--sale">{{ product.price | money }}</span>
+            {%- else -%}
+              {{ product.price | default: '$99.00' | money }}
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+    
+    {%- if section.settings.show_view_all -%}
+      <div class="featured-collection__footer">
+        <a href="{{ collection.url }}" class="btn btn--outline">
+          {{ section.settings.view_all_text | default: 'View All' }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All button text",
+      "default": "View All"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

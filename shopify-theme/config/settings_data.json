@@ -1,0 +1,30 @@
+{
+  "current": {
+    "color_background": "#0A0A0A",
+    "color_foreground": "#F5F3F0",
+    "color_primary": "#D9B88F",
+    "color_accent": "#D97940",
+    "color_secondary": "#1F1F1F",
+    "color_muted": "#262626",
+    "color_muted_foreground": "#918E88",
+    "color_border": "#2E2E2E",
+    "heading_scale": 150,
+    "body_scale": 100,
+    "page_width": 1280,
+    "section_spacing": 80,
+    "button_background": "#F5F3F0",
+    "button_text": "#0A0A0A",
+    "button_border_radius": 0,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
+  }
+}

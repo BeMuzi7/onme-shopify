@@ -1,0 +1,142 @@
+{%- style -%}
+  .about {
+    padding: var(--section-padding-mobile) 0;
+  }
+  
+  @media (min-width: 768px) {
+    .about {
+      padding: var(--section-padding) 0;
+    }
+  }
+  
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  
+  @media (min-width: 768px) {
+    .about__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+  }
+  
+  .about__image {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  
+  .about__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  
+  .about__content {
+    padding: 0 16px;
+  }
+  
+  @media (min-width: 768px) {
+    .about__content {
+      padding: 0;
+    }
+  }
+  
+  .about__subtitle {
+    margin-bottom: 16px;
+  }
+  
+  .about__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 24px;
+  }
+  
+  .about__text {
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+{%- endstyle -%}
+
+<section class="about section reveal">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__image">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+      
+      <div class="about__content">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="subtitle about__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        
+        <h2 class="about__title">{{ section.settings.title | default: 'Our Story' }}</h2>
+        
+        {%- if section.settings.text != blank -%}
+          <div class="about__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="btn btn--outline">
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About",
+  "tag": "section",
+  "class": "section-about",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Our Heritage"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Crafted with Purpose"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Each piece tells a story of African heritage, modern design, and sustainable craftsmanship. Our collections celebrate bold patterns and timeless elegance.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About"
+    }
+  ]
+}
+{% endschema %}

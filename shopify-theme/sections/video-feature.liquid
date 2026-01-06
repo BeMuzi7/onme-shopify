@@ -1,0 +1,135 @@
+{%- style -%}
+  .video-feature {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .video-feature__media {
+    position: absolute;
+    inset: 0;
+  }
+  
+  .video-feature__media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .video-feature__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.6);
+  }
+  
+  .video-feature__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 48px 24px;
+    max-width: 800px;
+  }
+  
+  .video-feature__subtitle {
+    margin-bottom: 16px;
+  }
+  
+  .video-feature__title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-bottom: 24px;
+  }
+  
+  .video-feature__text {
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+{%- endstyle -%}
+
+<section class="video-feature section reveal">
+  <div class="video-feature__media">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
+    {%- elsif section.settings.video_url != blank -%}
+      <video autoplay loop muted playsinline>
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {%- endif -%}
+  </div>
+  
+  <div class="video-feature__overlay"></div>
+  
+  <div class="video-feature__content">
+    {%- if section.settings.subtitle != blank -%}
+      <p class="subtitle video-feature__subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+    
+    <h2 class="video-feature__title">{{ section.settings.title | default: 'Behind the Pattern' }}</h2>
+    
+    {%- if section.settings.text != blank -%}
+      <p class="video-feature__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+    
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link }}" class="btn btn--primary">
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video Feature",
+  "tag": "section",
+  "class": "section-video-feature",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Or Video URL"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Craftsmanship"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Behind the Pattern"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Discover the artistry and heritage woven into every piece."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Watch Film"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Feature"
+    }
+  ]
+}
+{% endschema %}

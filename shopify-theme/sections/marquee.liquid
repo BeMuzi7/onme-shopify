@@ -1,0 +1,103 @@
+{%- style -%}
+  .marquee-section {
+    padding: 32px 0;
+    background-color: var(--color-secondary);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee {{ section.settings.speed }}s linear infinite;
+  }
+  
+  .marquee-section:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 48px;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--color-foreground);
+  }
+  
+  .marquee-separator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    margin: 0 24px;
+    flex-shrink: 0;
+  }
+  
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+{%- endstyle -%}
+
+<section class="marquee-section">
+  <div class="marquee-track">
+    {%- for i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span class="marquee-item">{{ block.settings.text }}</span>
+        <span class="marquee-separator"></span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation Speed (seconds)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "New Arrivals"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "African Luxury" } },
+        { "type": "text", "settings": { "text": "Handcrafted" } },
+        { "type": "text", "settings": { "text": "Sustainable Fashion" } },
+        { "type": "text", "settings": { "text": "Bold Patterns" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

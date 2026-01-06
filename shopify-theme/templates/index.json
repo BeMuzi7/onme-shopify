@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-video",
+      "settings": {
+        "subtitle": "New Collection",
+        "title": "ONME",
+        "button_label": "Shop Collection",
+        "button_label_2": "Our Story"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "text-1": {
+          "type": "text",
+          "settings": { "text": "African Luxury" }
+        },
+        "text-2": {
+          "type": "text",
+          "settings": { "text": "Handcrafted" }
+        },
+        "text-3": {
+          "type": "text",
+          "settings": { "text": "Sustainable Fashion" }
+        },
+        "text-4": {
+          "type": "text",
+          "settings": { "text": "Bold Patterns" }
+        }
+      },
+      "block_order": ["text-1", "text-2", "text-3", "text-4"],
+      "settings": {
+        "speed": 20
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "blocks": {
+        "image-1": { "type": "image", "settings": { "title": "Spring Collection", "link_text": "Shop Now" } },
+        "image-2": { "type": "image", "settings": { "title": "Geometric", "link_text": "Explore" } },
+        "image-3": { "type": "image", "settings": { "title": "Heritage", "link_text": "Discover" } },
+        "image-4": { "type": "image", "settings": { "title": "Bold Patterns", "link_text": "Shop Now" } },
+        "image-5": { "type": "image", "settings": { "title": "Accessories", "link_text": "View" } },
+        "image-6": { "type": "image", "settings": { "title": "Summer Edit", "link_text": "Explore" } }
+      },
+      "block_order": ["image-1", "image-2", "image-3", "image-4", "image-5", "image-6"],
+      "settings": {}
+    },
+    "about": {
+      "type": "about",
+      "settings": {
+        "subtitle": "Our Heritage",
+        "title": "Crafted with Purpose",
+        "text": "<p>Each piece tells a story of African heritage, modern design, and sustainable craftsmanship. Our collections celebrate bold patterns and timeless elegance.</p>",
+        "button_label": "Learn More"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "subtitle": "New Arrivals",
+        "title": "Featured Collection",
+        "products_to_show": 8,
+        "show_view_all": true,
+        "view_all_text": "View All"
+      }
+    },
+    "video-feature": {
+      "type": "video-feature",
+      "settings": {
+        "subtitle": "Craftsmanship",
+        "title": "Behind the Pattern",
+        "text": "Discover the artistry and heritage woven into every piece.",
+        "button_label": "Watch Film"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "lookbook",
+    "about",
+    "featured-collection",
+    "video-feature"
+  ]
+}
